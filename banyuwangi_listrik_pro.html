@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banyuwangi Listrik - Jasa Teknisi Listrik Profesional & 24 Jam</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f2744',
+                            900: '#0a192f',
+                            950: '#06101f',
+                        },
+                        electric: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0f2744;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+        /* Animasi melayang untuk tombol WA */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .wa-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background-color: #22c55e;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-electric-400 selection:text-navy-900">
+
+    <!-- 1. Navbar Responsif -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-electric-500 flex items-center justify-center text-navy-900 shadow-lg shadow-electric-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold text-white tracking-tight block leading-none">
+                            Banyuwangi <span class="text-electric-400">Listrik</span>
+                        </span>
+                        <span class="text-[10px] font-medium text-slate-400 tracking-widest uppercase">Profesional & 24 Jam</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-medium text-slate-200 hover:text-electric-400 transition-colors">Beranda</a>
+                    <a href="#layanan" class="text-sm font-medium text-slate-200 hover:text-electric-400 transition-colors">Layanan</a>
+                    <a href="#keunggulan" class="text-sm font-medium text-slate-200 hover:text-electric-400 transition-colors">Keunggulan</a>
+                    <a href="#area" class="text-sm font-medium text-slate-200 hover:text-electric-400 transition-colors">Area Layanan</a>
+                    <a href="#kontak" class="text-sm font-medium text-slate-200 hover:text-electric-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#kontak" class="inline-flex items-center gap-2 bg-electric-500 hover:bg-electric-400 text-navy-900 font-bold text-sm px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-electric-500/20 hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-electric-400 transition-colors">Beranda</a>
+            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-electric-400 transition-colors">Layanan</a>
+            <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-electric-400 transition-colors">Keunggulan</a>
+            <a href="#area" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-electric-400 transition-colors">Area Layanan</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-electric-400 transition-colors">Kontak</a>
+            <div class="pt-3">
+                <a href="tel:081234567890" class="w-full inline-flex justify-center items-center gap-2 bg-electric-500 text-navy-900 font-bold px-5 py-3 rounded-xl shadow-lg">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    Hubungi Kami (0812-3456-7890)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 bg-navy-900 overflow-hidden">
+        <!-- Latar Belakang Dekoratif -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 32px 32px;"></div>
+        </div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-electric-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Teks -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-electric-400 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-electric-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-electric-500"></span>
+                        </span>
+                        Siaga Darurat Listrik 24 Jam di Banyuwangi
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
+                        Jasa Teknisi Listrik <span class="text-electric-400">Profesional & Terpercaya</span> di Banyuwangi
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Solusi cepat dan aman untuk instalasi listrik rumah & ruko, perbaikan korsleting, MCB turun, hingga perawatan panel listrik 24 jam. Dikerjakan teknisi bersertifikat dengan harga transparan.
+                    </p>
+                    
+                    <!-- Tombol CTA Hero -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/6281234567890?text=Halo%20Banyuwangi%20Listrik,%20saya%20membutuhkan%20jasa%20teknisi%20listrik." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-bold text-base px-8 py-4 rounded-xl transition-all shadow-xl shadow-electric-500/25 hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Pesan via WhatsApp
+                        </a>
+                        <a href="tel:081234567890" class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-base px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-phone"></i>
+                            0812-3456-7890
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Badges -->
+                    <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">500+</p>
+                            <p class="text-xs text-slate-400 mt-1">Proyek Selesai</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-electric-400">24/7</p>
+                            <p class="text-xs text-slate-400 mt-1">Layanan Darurat</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                            <p class="text-xs text-slate-400 mt-1">Bergaransi Resmi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual / Kartu Ringkasan -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="bg-navy-800/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-electric-500/20 text-electric-400 flex items-center justify-center">
+                                        <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold">Layanan Cepat Tanggap</h3>
+                                        <p class="text-xs text-slate-400">Estimasi tiba 30-60 menit</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold">Online</span>
+                            </div>
+                            <img src="https://placehold.co/600x400/0a192f/fbbf24?text=Teknisi+Listrik+Banyuwangi" 
+                                 alt="Ilustrasi Teknisi Listrik Banyuwangi" 
+                                 onerror="this.src='https://placehold.co/600x400/0f2744/ffffff?text=Banyuwangi+Listrik'"
+                                 class="w-full h-56 object-cover rounded-2xl mb-6 border border-white/10">
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 text-slate-200 text-sm">
+                                    <i class="fa-solid fa-circle-check text-electric-400"></i>
+                                    <span>Alat ukur & standar keselamatan (K3) lengkap</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 text-slate-200 text-sm">
+                                    <i class="fa-solid fa-circle-check text-electric-400"></i>
+                                    <span>Material kabel & MCB berstandar SNI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Bagian Layanan (Services) -->
+    <section id="layanan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-electric-600 font-bold text-sm uppercase tracking-wider">Layanan Kami</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                    Solusi Kelistrikan Lengkap & Aman
+                </h2>
+                <p class="text-slate-600">
+                    Kami melayani kebutuhan instalasi maupun perbaikan listrik skala rumah tangga, ruko, kafe, penginapan, hingga kantor di seluruh Banyuwangi.
+                </p>
+            </div>
+
+            <!-- Grid Cards Layanan -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Layanan 1 -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-8 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 group-hover:bg-electric-500 text-electric-400 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-house-chimney-crack"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors">Instalasi Listrik Rumah & Ruko</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition-colors">
+                        Pemasangan instalasi listrik baru maupun renovasi total untuk rumah tinggal, ruko, dan bangunan usaha sesuai standar PUIL & SNI.
+                    </p>
+                </div>
+
+                <!-- Layanan 2 -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-8 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 group-hover:bg-electric-500 text-electric-400 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors">Perbaikan Korsleting & MCB Turun</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition-colors">
+                        Pelacakan cepat titik korsleting, kabel terbakar, kebocoran arus, hingga penggantian MCB yang sering jeglek atau panas.
+                    </p>
+                </div>
+
+                <!-- Layanan 3 -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-8 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 group-hover:bg-electric-500 text-electric-400 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors">Pemasangan Lampu & Stop Kontak</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition-colors">
+                        Instalasi lampu LED downlight, lampu gantung, lampu taman, saklar hotel, serta penambahan titik stop kontak AC & peralatan dapur.
+                    </p>
+                </div>
+
+                <!-- Layanan 4 -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-8 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 group-hover:bg-electric-500 text-electric-400 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors">Pasang & Perawatan Panel Listrik</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition-colors">
+                        Perakitan box MCB, panel pembagi 1 fasa & 3 fasa, pemasangan ELCB/RCCB anti setrum, serta perapian kabel panel agar lebih aman.
+                    </p>
+                </div>
+
+                <!-- Layanan 5 -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-8 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 group-hover:bg-electric-500 text-electric-400 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-cloud-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors">Grounding & Penangkal Petir</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition-colors">
+                        Pemasangan sistem pentanahan (grounding) dan penangkal petir untuk melindungi peralatan elektronik dan bangunan dari lonjakan tegangan.
+                    </p>
+                </div>
+
+                <!-- Layanan 6 -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-8 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 group-hover:bg-electric-500 text-electric-400 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors">Pengecekan Daya & Migrasi</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition-colors">
+                        Audit beban listrik, pengecekan kebocoran daya yang membuat tagihan membengkak, serta pendampingan tambah daya & migrasi token.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Bagian Keunggulan (Why Choose Us) -->
+    <section id="keunggulan" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-electric-400 font-bold text-sm uppercase tracking-wider">Keunggulan Kami</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+                    Mengapa Memilih Banyuwangi Listrik?
+                </h2>
+                <p class="text-slate-300">
+                    Keamanan instalasi listrik adalah prioritas utama. Kami mengutamakan ketelitian, kecepatan, dan kualitas pengerjaan terbaik.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Keunggulan 1 -->
+                <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 text-center hover:border-electric-400/50 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-electric-500/20 text-electric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Teknisi Bersertifikat</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Ditangani langsung oleh teknisi berpengalaman yang memahami standar keselamatan kerja dan kelistrikan.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2 -->
+                <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 text-center hover:border-electric-400/50 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-electric-500/20 text-electric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Respon Cepat 24 Jam</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Siap dipanggil kapan saja saat terjadi kondisi darurat listrik padam atau korsleting di rumah maupun tempat usaha Anda.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3 -->
+                <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 text-center hover:border-electric-400/50 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-electric-500/20 text-electric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Harga Transparan</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Estimasi biaya disampaikan di awal sebelum pengerjaan dimulai. Terjangkau tanpa biaya tersembunyi.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 4 -->
+                <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 text-center hover:border-electric-400/50 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-electric-500/20 text-electric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Garansi Pengerjaan</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Setiap layanan instalasi maupun perbaikan dilengkapi garansi pengerjaan untuk ketenangan dan kepuasan Anda.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Bagian Area Layanan -->
+    <section id="area" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-12 lg:p-16">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-electric-600 font-bold text-sm uppercase tracking-wider">Jangkauan Wilayah</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                            Area Layanan di Banyuwangi
+                        </h2>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Tim teknisi kami siap meluncur ke lokasi Anda di berbagai kecamatan di Kabupaten Banyuwangi dengan peralatan lengkap.
+                        </p>
+                        <div class="flex items-center gap-3 text-sm font-semibold text-navy-900 bg-electric-400/20 px-4 py-3 rounded-xl inline-flex">
+                            <i class="fa-solid fa-truck-fast text-electric-600"></i>
+                            <span>Gratis biaya survei untuk area dalam kota!</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Banyuwangi Kota
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Rogojampi
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Genteng
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Muncar
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Kalipuro
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Gambiran
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Kabat
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                Glagah
+                            </div>
+                            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-navy-900">
+                                <i class="fa-solid fa-location-dot text-electric-500"></i>
+                                & Sekitarnya
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Bagian Formulir Permintaan Servis / Kontak -->
+    <section id="kontak" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Info Kontak -->
+                <div class="lg:col-span-5">
+                    <span class="text-electric-600 font-bold text-sm uppercase tracking-wider">Hubungi Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                        Butuh Teknisi Listrik Sekarang?
+                    </h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Isi formulir permintaan servis di samping untuk mendapatkan jadwal kunjungan atau konsultasi cepat. Anda juga dapat langsung menghubungi kami melalui telepon atau WhatsApp.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-12 h-12 rounded-xl bg-navy-900 text-electric-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Telepon / WhatsApp (24 Jam)</p>
+                                <a href="tel:081234567890" class="text-lg font-bold text-navy-900 hover:text-electric-600 transition-colors">0812-3456-7890</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-12 h-12 rounded-xl bg-navy-900 text-electric-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Email</p>
+                                <a href="mailto:halo@banyuwangilistrik.id" class="text-lg font-bold text-navy-900 hover:text-electric-600 transition-colors">halo@banyuwangilistrik.id</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-12 h-12 rounded-xl bg-navy-900 text-electric-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Alamat Kantor</p>
+                                <p class="text-sm font-medium text-navy-900 mt-0.5">Jl. Adi Sucipto No. 45, Sobo, Kec. Banyuwangi, Kabupaten Banyuwangi, Jawa Timur 68418</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Interaktif -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+                        <h3 class="text-2xl font-bold text-navy-900 mb-6">Formulir Permintaan Servis</h3>
+                        
+                        <form id="service-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nama" class="block text-sm font-semibold text-navy-900 mb-2">Nama Lengkap</label>
+                                    <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none transition-all bg-white">
+                                </div>
+                                <div>
+                                    <label for="telepon" class="block text-sm font-semibold text-navy-900 mb-2">Nomor Telepon / WA</label>
+                                    <input type="tel" id="telepon" required placeholder="Contoh: 0812-3456-7890"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none transition-all bg-white">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="kecamatan" class="block text-sm font-semibold text-navy-900 mb-2">Kecamatan</label>
+                                    <select id="kecamatan" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none transition-all bg-white">
+                                        <option value="" disabled selected>Pilih Kecamatan</option>
+                                        <option value="Banyuwangi Kota">Banyuwangi Kota</option>
+                                        <option value="Rogojampi">Rogojampi</option>
+                                        <option value="Genteng">Genteng</option>
+                                        <option value="Muncar">Muncar</option>
+                                        <option value="Kalipuro">Kalipuro</option>
+                                        <option value="Gambiran">Gambiran</option>
+                                        <option value="Kabat">Kabat</option>
+                                        <option value="Glagah">Glagah</option>
+                                        <option value="Lainnya">Kecamatan Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="layanan-select" class="block text-sm font-semibold text-navy-900 mb-2">Jenis Masalah / Layanan</label>
+                                    <select id="layanan-select" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none transition-all bg-white">
+                                        <option value="" disabled selected>Pilih Layanan</option>
+                                        <option value="Perbaikan Korsleting / MCB Turun">Perbaikan Korsleting / MCB Turun</option>
+                                        <option value="Instalasi Listrik Rumah / Ruko">Instalasi Listrik Rumah / Ruko</option>
+                                        <option value="Pemasangan Lampu / Stop Kontak">Pemasangan Lampu / Stop Kontak</option>
+                                        <option value="Pasang & Perawatan Panel Listrik">Pasang & Perawatan Panel Listrik</option>
+                                        <option value="Grounding & Penangkal Petir">Grounding & Penangkal Petir</option>
+                                        <option value="Pengecekan Daya & Migrasi">Pengecekan Daya & Migrasi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="deskripsi" class="block text-sm font-semibold text-navy-900 mb-2">Deskripsi Singkat Masalah</label>
+                                <textarea id="deskripsi" rows="4" required placeholder="Ceritakan keluhan listrik atau kebutuhan instalasi Anda..."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none transition-all bg-white resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-electric-400 font-bold py-4 px-6 rounded-xl transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Kirim Permintaan Servis
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-navy-950 text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <a href="#beranda" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-electric-500 flex items-center justify-center text-navy-900">
+                            <i class="fa-solid fa-bolt text-xl"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">
+                            Banyuwangi <span class="text-electric-400">Listrik</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed mb-6">
+                        Penyedia jasa teknisi listrik profesional, cepat, dan terpercaya di Kabupaten Banyuwangi. Melayani instalasi, perbaikan korsleting, dan perawatan kelistrikan 24 jam.
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-electric-400 transition-colors">Beranda</a></li>
+                        <li><a href="#layanan" class="hover:text-electric-400 transition-colors">Layanan</a></li>
+                        <li><a href="#keunggulan" class="hover:text-electric-400 transition-colors">Keunggulan</a></li>
+                        <li><a href="#area" class="hover:text-electric-400 transition-colors">Area Layanan</a></li>
+                        <li><a href="#kontak" class="hover:text-electric-400 transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Jam Operasional & Kontak -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Operasional & Kontak</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-electric-400 w-4"></i>
+                            <span>Buka Setiap Hari (24 Jam)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-electric-400 w-4"></i>
+                            <span>0812-3456-7890</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-electric-400 w-4"></i>
+                            <span>halo@banyuwangilistrik.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Banyuwangi Listrik. Hak cipta dilindungi.</p>
+                <p>Melayani seluruh wilayah Kabupaten Banyuwangi, Jawa Timur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Banyuwangi%20Listrik,%20saya%20ingin%20konsultasi%20masalah%20listrik." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl transition-transform hover:scale-110 wa-pulse">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal Notifikasi Konfirmasi Form -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl transform transition-all">
+            <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl mb-5">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-navy-900 mb-2">Permintaan Terkirim!</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mb-6 leading-relaxed">
+                Terima kasih. Tim teknisi kami akan segera menghubungi Anda dalam waktu maksimal 15 menit.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Lanjut ke WA
+                </a>
+                <button id="close-modal-btn" class="flex-1 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold py-3 px-4 rounded-xl transition-colors text-sm">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Toggle Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const icon = mobileBtn.querySelector('i');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                });
+            });
+
+            // 2. Efek bayangan navbar saat di-scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-xl');
+                } else {
+                    navbar.classList.remove('shadow-xl');
+                }
+            });
+
+            // 3. Penanganan Formulir Permintaan Servis & Modal Konfirmasi
+            const form = document.getElementById('service-form');
+            const modal = document.getElementById('confirm-modal');
+            const modalMsg = document.getElementById('modal-message');
+            const modalWaBtn = document.getElementById('modal-wa-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nama = document.getElementById('nama').value.trim();
+                const telepon = document.getElementById('telepon').value.trim();
+                const kecamatan = document.getElementById('kecamatan').value;
+                const layanan = document.getElementById('layanan-select').value;
+                const deskripsi = document.getElementById('deskripsi').value.trim();
+
+                // Susun pesan konfirmasi
+                modalMsg.textContent = `Terima kasih, ${nama}. Permintaan layanan "${layanan}" untuk wilayah ${kecamatan} telah kami catat. Teknisi kami akan segera menghubungi nomor ${telepon}.`;
+
+                // Susun tautan WhatsApp otomatis
+                const waText = encodeURIComponent(
+                    `Halo Banyuwangi Listrik, saya ingin memesan servis:\n` +
+                    `- Nama: ${nama}\n` +
+                    `- No. HP: ${telepon}\n` +
+                    `- Kecamatan: ${kecamatan}\n` +
+                    `- Layanan: ${layanan}\n` +
+                    `- Keluhan: ${deskripsi}`
+                );
+                modalWaBtn.href = `https://wa.me/6281234567890?text=${waText}`;
+
+                // Tampilkan modal
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                // Reset form
+                form.reset();
+            });
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
